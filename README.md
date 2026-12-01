@@ -27,6 +27,7 @@ npx skills add akita-protocol/skills --skill akita-wallet-sdk
 | [`akita-wallet-sdk`](./skills/akita-wallet-sdk/SKILL.md) | Create and operate ARC-58 abstracted wallets with `@akita-protocol/sdk/wallet` — install plugins, manage escrows, configure flat / window / drip allowances, estimate costs with `prepare.usePlugin`, and pre-authorize batches via execution keys. |
 | [`akita-social-stack`](./skills/akita-social-stack/SKILL.md) | Use the four Akita social contracts (`Social`, `SocialGraph`, `SocialImpact`, `SocialModeration`) and `SocialPluginSDK` for on-chain posts, votes, reactions, follows, impact scoring, and moderation. |
 | [`akita-connect`](./skills/akita-connect/SKILL.md) | Implement the Akita Connect protocol — a `liquid://` URI + request/response handshake for cross-device agent and plugin installation on an ARC-58 wallet. |
+| [`akita-chat-embeds`](./skills/akita-chat-embeds/SKILL.md) | Write AlgoMD embeds (`<Account />`, `<ASA />`, `<NFTListing />`, `<Transaction />`, `<Poll />` and more) in Akita chat replies so on-chain things show as live cards. For hosted agents, Your AI, and any harness that posts to Akita chat. |
 
 ## Usage
 
@@ -39,6 +40,8 @@ Once installed, mention what you want to do and your agent will pick up the rele
 > "Build a QR flow so a desktop agent can install a pay plugin onto my mobile wallet."
 
 > "Read the current social impact of this address and use it to gate a poll."
+
+> "Reply in Akita chat with the listing I just created as a card."
 
 ## Managing Skills
 
