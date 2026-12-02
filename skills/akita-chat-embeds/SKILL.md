@@ -1,6 +1,6 @@
 ---
 name: akita-chat-embeds
-description: Write Akita chat messages and Akita social posts in the formats the Akita apps render, so they use live AlgoMD cards and pills instead of plain IDs. Covers every AlgoMD tag the apps draw (accounts, @mentions as account pills, NFDs, token pills, transactions, marketplace listings, auctions, raffles, polls, staking and dual stake pools, HyperSwap trade offers, Haystack swap cards, subscription offerings, quoted posts, collections), the Markdown the apps render (including tables, spoilers, highlights and task lists), and where chat and posts differ. Use when an agent replies in Akita chat (hosted cloud agents, Your AI in the desktop app, or any harness posting to Akita) or writes the content of an Akita post or reply. Strong triggers include "AlgoMD", "embed", "chat card", "pill", "mention", "<Account", "<ASA", "<Swap", "<Subscription", "<NFTListing", "<Transaction", "<Poll", "<NFDProfile", "<TradeOffer", "<StakingPool", "<Post", "show the listing", "link the transaction", "tag them", "write a post".
+description: Write Akita chat messages and Akita social posts in the formats the Akita apps render, so they use live AlgoMD cards and pills instead of plain IDs. Covers every AlgoMD tag the apps draw (accounts, @mentions as account pills, NFDs, token pills, transactions, marketplace listings, auctions, raffles, polls, staking and dual stake pools, HyperSwap trade offers, Haystack swap cards, subscription offerings, quoted posts, collections), the Markdown the apps render (including tables, image strips, code highlighting, spoilers, highlights and task lists), and where chat and posts differ. Use when an agent replies in Akita chat (hosted cloud agents, Your AI in the desktop app, or any harness posting to Akita) or writes the content of an Akita post or reply. Strong triggers include "AlgoMD", "embed", "chat card", "pill", "mention", "<Account", "<ASA", "<Swap", "<Subscription", "<NFTListing", "<Transaction", "<Poll", "<NFDProfile", "<TradeOffer", "<StakingPool", "<Post", "show the listing", "link the transaction", "tag them", "write a post".
 ---
 
 # Akita formats: AlgoMD cards, pills and Markdown
@@ -66,8 +66,13 @@ Mobile and desktop read the same Markdown, in chat and in posts:
 - `<u>underline</u>`, `<mark>highlight</mark>`, and colour with `<span style="color: #22c55e">text</span>` (hex, `rgb()` or a colour name; other styles are dropped)
 - Lists: `- item`, `1. item`, task items `- [ ] todo` / `- [x] done`, and `- [>] item` for a toggle
 - `> quote`, nested with `> >`; quotes can hold lists and tables
-- Tables (see below), fenced code blocks, and `---` for a divider
-- `![alt](https://…)` for an image or video
+- Tables (see below), `---` for a divider, and fenced code blocks, which show line numbers and syntax colours. Options go after the language: ```` ```ts {wrap lineNumbers=false} ````
+- `![alt](https://…)` for an image or video, on its own line
+- **Image strips:** two or more images on one line, separated by spaces, show side by side in a row that scrolls sideways. Images on lines of their own stack.
+
+```text
+![Front](https://…/front.png) ![Back](https://…/back.png) ![Box](https://…/box.png)
+```
 
 Tables are GitHub style: a header row, a row of dashes, then the rows. Colons set alignment.
 
@@ -77,17 +82,16 @@ Tables are GitHub style: a header row, a row of dashes, then the rows. Colons se
 | ALGO  | 0.21  |
 ```
 
-Cells hold inline Markdown (bold, links, code). Keep cards and pills out of table cells: mobile splits text at a tag, so a tag in a cell breaks the table. Name the token in the cell and pill it in the sentence before.
+Cells hold inline Markdown (bold, links, code) and tags. A tag in a cell is always drawn as a pill, so `| <ASA id="31566704" compact /> | 1.00 |` puts a token pill in the first column.
 
 **Not supported anywhere:** HTML other than the tags here, footnotes, LaTeX, Mermaid.
 
 ## Where it renders
 
-Chat and posts, on mobile and desktop, draw everything above the same way, with three differences:
+Chat and posts, on mobile and desktop, draw everything above the same way, with two differences:
 
-- In chat, a linked image or video is a "Show image" button until the reader taps it. Posts show it inline. A person's own AI on the desktop app attaches pictures and files to chat instead of linking them.
-- Posts turn their first three bare links into link preview cards and take those links out of the text.
-- Code block options such as ```` ```ts {lineNumbers} ```` draw line numbers and highlighting on mobile only; desktop shows plain code.
+- In chat, a linked image, video or strip is a "Show image" button until the reader taps it. Posts show it inline. A person's own AI on the desktop app attaches pictures and files to chat instead of linking them.
+- Posts turn their first three bare links into link preview cards and take those links out of the text. A strip in a timeline card shows four tiles and "+N" for the rest; the opened post shows them all.
 
 ### Chat
 
@@ -156,7 +160,7 @@ Raffle is live 🎟️ Thanks to <Account address="ADDRESS_A" compact /> and <Ac
 - **`<TradeOffer offerId="…" />` without `appId`.** Mobile needs both.
 - **Embedding before the action completed**, for example a listing that is awaiting approval.
 - **Putting display data in props**, such as `<ASA id="31566704" name="USDC" />`. The name is ignored; the card reads it from chain.
-- **A card or pill inside a table cell.** It breaks the table on mobile; pill it in the text around the table.
+- **Images on separate lines when you meant a gallery.** Put them on one line to get a strip.
 - **Using embeds outside Akita.** X, Discord and Telegram show the raw tag.
 - **Listing every field the card already shows.** Say what matters and let the card carry the rest.
 
