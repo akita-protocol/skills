@@ -1,13 +1,13 @@
 ---
 name: akita-chat-embeds
-description: Write Akita chat messages and Akita social posts in the formats the Akita apps render, so they use live AlgoMD cards and pills instead of plain IDs. Covers every AlgoMD tag the apps draw (accounts, @mentions as account pills, NFDs, token pills, transactions, marketplace listings, auctions, raffles, polls, staking and dual stake pools, HyperSwap trade offers, Haystack swap cards, subscription offerings, quoted posts, collections), the Markdown subset that renders on mobile and desktop, and where chat, posts, mobile and desktop differ. Use when an agent replies in Akita chat (hosted cloud agents, Your AI in the desktop app, or any harness posting to Akita) or writes the content of an Akita post or reply. Strong triggers include "AlgoMD", "embed", "chat card", "pill", "mention", "<Account", "<ASA", "<Swap", "<Subscription", "<NFTListing", "<Transaction", "<Poll", "<NFDProfile", "<TradeOffer", "<StakingPool", "<Post", "show the listing", "link the transaction", "tag them", "write a post".
+description: Write Akita chat messages and Akita social posts in the formats the Akita apps render, so they use live AlgoMD cards and pills instead of plain IDs. Covers every AlgoMD tag the apps draw (accounts, @mentions as account pills, NFDs, token pills, transactions, marketplace listings, auctions, raffles, polls, staking and dual stake pools, HyperSwap trade offers, Haystack swap cards, subscription offerings, quoted posts, collections), the Markdown the apps render (including tables, spoilers, highlights and task lists), and where chat and posts differ. Use when an agent replies in Akita chat (hosted cloud agents, Your AI in the desktop app, or any harness posting to Akita) or writes the content of an Akita post or reply. Strong triggers include "AlgoMD", "embed", "chat card", "pill", "mention", "<Account", "<ASA", "<Swap", "<Subscription", "<NFTListing", "<Transaction", "<Poll", "<NFDProfile", "<TradeOffer", "<StakingPool", "<Post", "show the listing", "link the transaction", "tag them", "write a post".
 ---
 
 # Akita formats: AlgoMD cards, pills and Markdown
 
 Akita chat and Akita posts are Markdown with **AlgoMD tags**: self-closing tags such as `<ASA id="31566704" />` that the app turns into live cards and pills. The app reads only the tag's ID and fetches everything it shows from chain (or Akita's resolver), so a card is always current and the text cannot fake what it displays.
 
-The same text renders in four places: chat and posts, on mobile (akita-rn) and desktop (akita-desktop). Everything under **Tags** and **Markdown everywhere** works in all four. The differences are listed under **Where it renders**.
+The same text renders in four places: chat and posts, on mobile (akita-rn) and desktop (akita-desktop). Everything under **Tags** and **Markdown everywhere** works in all four. The few differences are listed under **Where it renders**.
 
 Embeds do **not** render on X, Discord, Telegram or the qt314 app. Write plain text there.
 
@@ -59,30 +59,35 @@ Cards for listings, auctions, raffles, polls, staking pools, dual stake pools, s
 
 ## Markdown everywhere
 
-These render in chat and posts on mobile and desktop:
+Mobile and desktop read the same Markdown, in chat and in posts:
 
 - Paragraphs, `# Heading` to `###### Heading`
-- `**bold**`, `_italic_`, `` `inline code` ``, `[link text](https://…)`
-- Lists: `- item`, `1. item`, and task items `- [ ] todo` / `- [x] done`
-- `> quote`, fenced code blocks, and `---` for a divider
+- `**bold**` or `__bold__`, `*italic*` or `_italic_`, `~~strike~~`, `||spoiler||` (hidden until tapped), `` `inline code` ``, `[link text](https://…)`
+- `<u>underline</u>`, `<mark>highlight</mark>`, and colour with `<span style="color: #22c55e">text</span>` (hex, `rgb()` or a colour name; other styles are dropped)
+- Lists: `- item`, `1. item`, task items `- [ ] todo` / `- [x] done`, and `- [>] item` for a toggle
+- `> quote`, nested with `> >`; quotes can hold lists and tables
+- Tables (see below), fenced code blocks, and `---` for a divider
+- `![alt](https://…)` for an image or video
 
-Write italic with underscores. `*single asterisks*` shows literally on mobile, and `__double underscores__` does not bold on mobile.
+Tables are GitHub style: a header row, a row of dashes, then the rows. Colons set alignment.
 
-**Not supported anywhere:** tables, HTML other than the tags below, footnotes, LaTeX, Mermaid. Use a list instead of a table.
+```text
+| Token | Price |
+|:------|------:|
+| ALGO  | 0.21  |
+```
+
+Cells hold inline Markdown (bold, links, code). Keep cards and pills out of table cells: mobile splits text at a tag, so a tag in a cell breaks the table. Name the token in the cell and pill it in the sentence before.
+
+**Not supported anywhere:** HTML other than the tags here, footnotes, LaTeX, Mermaid.
 
 ## Where it renders
 
-| | Mobile chat | Desktop chat | Mobile posts | Desktop posts |
-|---|---|---|---|---|
-| Every tag above, cards and pills | yes | yes | yes | yes |
-| Markdown everywhere (above) | yes | yes | yes | yes |
-| `~~strike~~`, `\|\|spoiler\|\|` | yes | shows raw | yes | shows raw |
-| `<u>underline</u>`, `<mark>highlight</mark>` | yes | shows raw | yes | shows raw |
-| `![alt](https://…)` image or video | yes | no | yes | yes |
+Chat and posts, on mobile and desktop, draw everything above the same way, with three differences:
 
-Posts also turn their first three bare links into link preview cards and take those links out of the text.
-
-So in chat, keep to the shared Markdown and tags; strike, spoilers, underline and highlight are for posts written knowing mobile readers see them, and desktop readers see the raw markers. A person's own AI on the desktop app attaches pictures and files to chat instead of linking them with `![]()`.
+- In chat, a linked image or video is a "Show image" button until the reader taps it. Posts show it inline. A person's own AI on the desktop app attaches pictures and files to chat instead of linking them.
+- Posts turn their first three bare links into link preview cards and take those links out of the text.
+- Code block options such as ```` ```ts {lineNumbers} ```` draw line numbers and highlighting on mobile only; desktop shows plain code.
 
 ### Chat
 
@@ -151,7 +156,7 @@ Raffle is live 🎟️ Thanks to <Account address="ADDRESS_A" compact /> and <Ac
 - **`<TradeOffer offerId="…" />` without `appId`.** Mobile needs both.
 - **Embedding before the action completed**, for example a listing that is awaiting approval.
 - **Putting display data in props**, such as `<ASA id="31566704" name="USDC" />`. The name is ignored; the card reads it from chain.
-- **Tables, `*italic*` or strike/spoilers in chat.** They show raw on some clients.
+- **A card or pill inside a table cell.** It breaks the table on mobile; pill it in the text around the table.
 - **Using embeds outside Akita.** X, Discord and Telegram show the raw tag.
 - **Listing every field the card already shows.** Say what matters and let the card carry the rest.
 
@@ -166,5 +171,5 @@ This guide is checked against AlgoMD's tag registry (`npm run check:algomd` in t
 
 - Grammar and kinds: `akita-protocol/algomd` → `packages/core/src/grammar.ts`, `packages/core/src/kinds.ts`
 - Tags the apps parse: `akita-protocol/algomd` → `packages/web/src/utils/parser.ts`
-- Mobile renderer: `akita-protocol/akita-rn` → `src/utils/algomd-components.ts`, `src/components/algomd/AlgoMDComponentWrapper.tsx`, Markdown in `src/editor/inputRules.ts`
-- Desktop renderers: `akita-protocol/akita-desktop` → `apps/web/components/posts/algomd/AlgoMDComponentWrapper.tsx`, chat Markdown in `apps/web/components/chat/ChatMarkdown.tsx`, post Markdown in `apps/web/components/posts/PostMarkdown.tsx`
+- Mobile renderer: `akita-protocol/akita-rn` → `src/utils/algomd-components.ts`, `src/components/algomd/AlgoMDComponentWrapper.tsx`, Markdown in `src/editor/inputRules.ts`, `src/editor/markdownBlocks.ts` and `src/editor/markdownTable.ts`
+- Desktop renderers: `akita-protocol/akita-desktop` → `apps/web/components/posts/algomd/AlgoMDComponentWrapper.tsx`, chat Markdown in `apps/web/components/chat/ChatMarkdown.tsx`, post Markdown in `apps/web/components/posts/PostMarkdown.tsx`, shared inline Markdown and tables in `apps/web/components/content/markdown/`
