@@ -9,6 +9,7 @@
     "url": "https://github.com/akita-protocol/skills.git"
   },
   "scripts": {
-    "validate": "node scripts/validate.js"
+    "validate": "node scripts/validate.js",
+    "check:algomd": "node scripts/check-algomd.js"
   }
 }

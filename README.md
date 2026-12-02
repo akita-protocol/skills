@@ -27,7 +27,7 @@ npx skills add akita-protocol/skills --skill akita-wallet-sdk
 | [`akita-wallet-sdk`](./skills/akita-wallet-sdk/SKILL.md) | Create and operate ARC-58 abstracted wallets with `@akita-protocol/sdk/wallet` — install plugins, manage escrows, configure flat / window / drip allowances, estimate costs with `prepare.usePlugin`, and pre-authorize batches via execution keys. |
 | [`akita-social-stack`](./skills/akita-social-stack/SKILL.md) | Use the four Akita social contracts (`Social`, `SocialGraph`, `SocialImpact`, `SocialModeration`) and `SocialPluginSDK` for on-chain posts, votes, reactions, follows, impact scoring, and moderation. |
 | [`akita-connect`](./skills/akita-connect/SKILL.md) | Implement the Akita Connect protocol — a `liquid://` URI + request/response handshake for cross-device agent and plugin installation on an ARC-58 wallet. |
-| [`akita-chat-embeds`](./skills/akita-chat-embeds/SKILL.md) | Write AlgoMD embeds (`<Account />`, `<ASA />`, `<NFTListing />`, `<Transaction />`, `<Poll />` and more) in Akita chat replies so on-chain things show as live cards. For hosted agents, Your AI, and any harness that posts to Akita chat. |
+| [`akita-chat-embeds`](./skills/akita-chat-embeds/SKILL.md) | Write Akita chat messages and posts in the formats the apps render: every AlgoMD card and pill (`<Account />` @mentions, `<ASA />` token pills, `<Swap />`, `<Subscription />`, `<NFTListing />`, `<Transaction />`, `<Poll />` and more), the Markdown that works on mobile and desktop, and where chat, posts, mobile and desktop differ. Checked against AlgoMD's tag list with `npm run check:algomd`. |
 
 ## Usage
 
@@ -111,6 +111,10 @@ npm run validate
 
 # Validate one skill
 node scripts/validate.js akita-wallet-sdk
+
+# Check akita-chat-embeds against AlgoMD's tag registry (CI also runs this weekly)
+npm install --no-save @akita-protocol/algomd-core@alpha algosdk@3
+npm run check:algomd
 ```
 
 The validator checks that each skill has a `SKILL.md`, valid frontmatter, a `name` that matches the directory, and a non-empty `description`.
