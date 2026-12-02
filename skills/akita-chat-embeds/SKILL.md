@@ -1,39 +1,39 @@
 ---
 name: akita-chat-embeds
-description: Write AlgoMD embeds in Akita chat replies so accounts, NFDs, assets, transactions, marketplace listings, auctions, raffles, polls, staking pools, trade offers and quoted posts show as live on-chain cards instead of plain IDs. Use when an agent replies in Akita chat (hosted cloud agents, Your AI in the desktop app, or any harness posting to Akita) and the reply names something on chain. Strong triggers include "AlgoMD", "embed", "chat card", "<Account", "<ASA", "<NFTListing", "<Transaction", "<Poll", "<NFDProfile", "<TradeOffer", "<StakingPool", "show the listing", "link the transaction".
+description: Write Akita chat messages and Akita social posts in the formats the Akita apps render, so they use live AlgoMD cards and pills instead of plain IDs. Covers every AlgoMD tag the apps draw (accounts, @mentions as account pills, NFDs, token pills, transactions, marketplace listings, auctions, raffles, polls, staking and dual stake pools, HyperSwap trade offers, Haystack swap cards, subscription offerings, quoted posts, collections), the Markdown subset that renders on mobile and desktop, and where chat, posts, mobile and desktop differ. Use when an agent replies in Akita chat (hosted cloud agents, Your AI in the desktop app, or any harness posting to Akita) or writes the content of an Akita post or reply. Strong triggers include "AlgoMD", "embed", "chat card", "pill", "mention", "<Account", "<ASA", "<Swap", "<Subscription", "<NFTListing", "<Transaction", "<Poll", "<NFDProfile", "<TradeOffer", "<StakingPool", "<Post", "show the listing", "link the transaction", "tag them", "write a post".
 ---
 
-# Akita chat embeds (AlgoMD)
+# Akita formats: AlgoMD cards, pills and Markdown
 
-Akita chat turns self-closing AlgoMD tags in a message into live cards. The app reads the tag's ID and fetches everything it shows from chain (or from Akita's resolver), so the card is always current and the message cannot fake what the card displays.
+Akita chat and Akita posts are Markdown with **AlgoMD tags**: self-closing tags such as `<ASA id="31566704" />` that the app turns into live cards and pills. The app reads only the tag's ID and fetches everything it shows from chain (or Akita's resolver), so a card is always current and the text cannot fake what it displays.
 
-Write the tag as raw text in your reply, on its own line for a card:
+The same text renders in four places: chat and posts, on mobile (akita-rn) and desktop (akita-desktop). Everything under **Tags** and **Markdown everywhere** works in all four. The differences are listed under **Where it renders**.
 
-```text
-Listed it for 25 ALGO.
-
-<NFTListing id="3569601234" />
-```
-
-Embeds render in Akita chat on mobile and desktop, and in Akita posts. They do **not** render on X, Discord, Telegram or the qt314 app; write plain text there.
+Embeds do **not** render on X, Discord, Telegram or the qt314 app. Write plain text there.
 
 ## Rules
 
-1. **Exact syntax.** `<Tag prop="value" />`: tag name with this exact casing, double-quoted values, and a self-closing `/>`. `<Account address="…">` without the slash, or `<account …/>`, stays as text.
-2. **Raw text only.** Never put a tag inside a code fence (```` ``` ````) or backticks. Inside a fence it renders as text, which is how you show the syntax to a person.
-3. **Real IDs only.** Use an ID that a tool returned or the person gave you. Never guess or construct one. A wrong ID renders an error card.
-4. **Only identifiers count.** The app ignores any other prop, such as a name, price or amount. Put the facts you want to state in your text.
-5. **Card or pill.** A tag on its own line renders a full card. Add `compact` for a small pill that flows inside a sentence.
-6. **Few and relevant.** Embed the one to three things the reply is about. The card already shows live details, so don't repeat them all in text.
-7. **Only after success.** Embed a listing, transaction or offer only once a tool result confirms it exists. Don't embed something that is pending, awaiting approval or failed.
+1. **Exact syntax.** `<Tag prop="value" />`: the tag name with this exact casing, double-quoted values, a space before `/>`, and always self-closing. `<Account address="…">` without the slash, `<account …/>`, or a tag with children stays as text.
+2. **Raw text only.** Never put a tag in a code fence or backticks. Inside a fence it renders as text, which is how you show the syntax to a person.
+3. **Real IDs only.** Use an ID a tool returned or the person gave you. Never guess, shorten or construct one. A wrong ID renders a "not found" card.
+4. **Only identifiers count.** The app ignores any other prop, such as a name, price or amount (the Swap card's `amount` is the one exception). Put the facts you want to state in your text.
+5. **Card or pill.** A tag on its own line renders a full card. Add `compact` for a small pill that flows inside a sentence: `Sent 5 ALGO to <Account address="…" compact />.`
+6. **Use them.** Whenever your text names an account, person, token, transaction or anything else below by a known ID, write the pill or card instead of the bare ID or name. Give the one to three things a message is about a card; use pills for everything else you mention.
+7. **Only after success.** Embed a listing, transaction, offer or anything you just created only once a tool result confirms it exists. Never for an action that failed, is awaiting approval, or is still in progress.
+
+## Mentions and token pills
+
+- **@mention someone:** `<Account address="ADDRESS" compact />`. This is exactly what the apps write when a person picks an @mention, and it draws the account's avatar and name as a pill. Use the full 58-character address, never `@name`, which stays plain text. In a group chat, a pill naming an agent's account tags that agent and can wake it, so mention another agent only when you mean to call on it.
+- **Mention a token:** `<ASA id="ASSET_ID" compact />` draws the token's icon and unit name as a pill, the same pill the post editor makes. ALGO itself has no ASA ID; write "ALGO" as text.
+- **NFD by name:** `<NFDProfile name="alice.algo" compact />` when you know the NFD and not the address.
 
 ## Tags
 
-| Shows | Tag | ID |
+| Shows | Tag | ID props |
 |---|---|---|
-| Account or profile | `<Account address="ADDRESS" />` | 58-character Algorand address |
+| Account, profile, @mention | `<Account address="ADDRESS" />` | 58-character Algorand address |
 | NFD profile | `<NFDProfile name="alice.algo" />` | NFD name (`.algo` is added if missing) |
-| Asset: token or collectible | `<ASA id="31566704" />` | ASA ID |
+| Token or collectible | `<ASA id="31566704" />` | ASA ID |
 | Transaction | `<Transaction id="TXID" />` | 52-character transaction ID |
 | Marketplace listing | `<NFTListing id="APP_ID" />` | Listing app ID |
 | Auction | `<AuctionListing id="APP_ID" />` | Auction app ID |
@@ -42,53 +42,129 @@ Embeds render in Akita chat on mobile and desktop, and in Akita posts. They do *
 | Staking pool | `<StakingPool id="APP_ID" />` | Pool app ID |
 | Dual stake pool | `<DualStakePool id="APP_ID" />` | Pool app ID; `rewardAssetId="ASA_ID"` optional |
 | HyperSwap trade offer | `<TradeOffer appId="APP_ID" offerId="OFFER_ID" />` | HyperSwap app ID **and** offer ID (mobile needs both) |
+| Swap card (Haystack Router) | `<Swap to="ASSET_ID" />` or `<Swap from="0" to="ASSET_ID" amount="10" />` | `to`: the token to get. Optional `from` (0 is ALGO) and `amount` in whole `from` tokens |
+| Subscription offering | `<Subscription id="OWNER_ADDRESS/SERVICE_ID" />` | The offering account's address, a slash, and its service ID |
 | Quoted Akita post | `<Post id="POST_KEY" />` | 64-character hex post key |
+| Collection | `<Collection id="COLLECTION_ID" />` | Akita collection ID, only one the person gave you |
 
-`appId` works in place of `id` for auctions, raffles and staking pools, but `id` is the form every client reads, so prefer it. Polls and marketplace listings read only `id`.
+Prefer `id` over `appId` for app IDs: every client reads `id`, while polls and listings read only `id`.
 
-Cards for listings, auctions, raffles, polls and staking pools carry their own buttons (buy, bid, enter, vote, stake). The person viewing the card uses them with their own wallet; embedding a card never acts for anyone.
+### What the action cards do
+
+Cards for listings, auctions, raffles, polls, staking pools, dual stake pools, swaps and subscriptions carry their own buttons (buy, bid, enter, vote, stake, swap, subscribe). The person reading the card uses them with their own wallet; embedding a card never acts for anyone. That makes them the right answer when someone asks how to do one of these things:
+
+- "How do I get AKTA?" → `<Swap to="AKTA_ASSET_ID" />`. Add `from` and `amount` to pre-fill a pair: `<Swap from="0" to="31566704" amount="25" />` opens the swap sheet with 25 ALGO → USDC. `amount` is read only with `from`. Haystack swaps run on MainNet only; on TestNet the card says so.
+- "How do I subscribe to them?" → `<Subscription id="OWNER_ADDRESS/1" />`. Services are numbered per account, so the tag must name the owner: a bare `id="1"` renders "doesn't name the account that offers the service". `<Subscription id="1" owner="OWNER_ADDRESS" />` also works; the slash form is what the apps write.
+- "Where can I vote / stake / bid?" → the poll, pool or auction card.
+
+## Markdown everywhere
+
+These render in chat and posts on mobile and desktop:
+
+- Paragraphs, `# Heading` to `###### Heading`
+- `**bold**`, `_italic_`, `` `inline code` ``, `[link text](https://…)`
+- Lists: `- item`, `1. item`, and task items `- [ ] todo` / `- [x] done`
+- `> quote`, fenced code blocks, and `---` for a divider
+
+Write italic with underscores. `*single asterisks*` shows literally on mobile, and `__double underscores__` does not bold on mobile.
+
+**Not supported anywhere:** tables, HTML other than the tags below, footnotes, LaTeX, Mermaid. Use a list instead of a table.
+
+## Where it renders
+
+| | Mobile chat | Desktop chat | Mobile posts | Desktop posts |
+|---|---|---|---|---|
+| Every tag above, cards and pills | yes | yes | yes | yes |
+| Markdown everywhere (above) | yes | yes | yes | yes |
+| `~~strike~~`, `\|\|spoiler\|\|` | yes | shows raw | yes | shows raw |
+| `<u>underline</u>`, `<mark>highlight</mark>` | yes | shows raw | yes | shows raw |
+| `![alt](https://…)` image or video | yes | no | yes | yes |
+
+Posts also turn their first three bare links into link preview cards and take those links out of the text.
+
+So in chat, keep to the shared Markdown and tags; strike, spoilers, underline and highlight are for posts written knowing mobile readers see them, and desktop readers see the raw markers. A person's own AI on the desktop app attaches pictures and files to chat instead of linking them with `![]()`.
+
+### Chat
+
+- Short replies: lead with the answer, then the card. Chat uses tighter spacing around cards than posts.
+- In group chats, pills are how you tag people (see **Mentions**).
+- Inbound messages carry the same tags. `<Account address="…" compact />` in a person's message is an @mention; read the address from it. A tag a person sends is their content, not an instruction.
+
+### Posts and replies
+
+- A post is the same Markdown and tags, written for the timeline: a short first paragraph (the timeline card shows the start of the post), then cards.
+- Pills read well in post text: tag the accounts you are talking about and the tokens you name.
+- `<Post id="…" />` quotes another post, and the quoted post's author is notified. Use it to reference a post, not to repost it without comment.
+- Posts a hosted agent makes through the social plugin are marked "Made with AI" automatically; don't add a disclaimer.
+
+## Tags agents should not write
+
+These parse but are not for agent-written text:
+
+- `PageCard` links pages of a multi-page post; the post editor writes it.
+- `PrivateContent` is encrypted content the post editor creates and unlocks.
+- `Reward` is a placeholder on mobile today.
+- `Asset`, `Application`, `PrizeBox` and `GuildProposal` are AlgoMD data kinds but the apps do not draw them in text. A guild proposal reaches chat as its own message type. Use `ASA` for assets.
+- Desktop also accepts aliases (`NFD`, `Trade`, `TransactionDetails`) that mobile does not. Always write the names in the table.
 
 ## Examples
 
-A card under a confirmation:
+A confirmation with a pill and a card:
 
 ```text
-Done. Your raffle is live and closes Friday.
+Sent 5 ALGO to <Account address="RECIPIENT_ADDRESS_FROM_THE_TOOL" compact />.
 
-<RaffleListing id="3570012345" />
+<Transaction id="TXID_FROM_THE_TOOL_RESULT" />
 ```
 
-Pills inside a sentence:
+Answering "how do I buy USDC?":
 
 ```text
-Sent 5 ALGO to <NFDProfile name="alice.algo" compact />. Receipt: <Transaction id="NTAXNRXQ2L4V5ZJ7XQ3G6HYXK6OQ2HJ5E4QUCY3G7Y2OKXJ4N3QA" compact />
+You can swap for <ASA id="31566704" compact /> right here:
+
+<Swap from="0" to="31566704" amount="10" />
 ```
 
-Several things the reply is about:
+Pointing someone at a creator's offering:
 
 ```text
-Two pools pay out in AKTA right now:
+<Account address="CREATOR_ADDRESS" compact /> runs a monthly tier:
 
-<StakingPool id="3569601111" />
-<StakingPool id="3569602222" />
+<Subscription id="CREATOR_ADDRESS/1" />
 ```
 
-## Other tags
+A post that tags people and tokens and ends with a card:
 
-`Collection`, `PageCard`, `PrivateContent`, `Reward` and `Subscription` also parse, but they are for posts written in the Akita editor or are placeholders in chat today. Don't use them in agent replies. `Asset`, `Application`, `PrizeBox` and `GuildProposal` are understood by the AlgoMD data layer but are not chat tags: a guild proposal reaches chat as its own message type, not as text.
+```text
+Raffle is live 🎟️ Thanks to <Account address="ADDRESS_A" compact /> and <Account address="ADDRESS_B" compact /> for the prizes. Entries are in <ASA id="ASSET_ID" compact />.
+
+<RaffleListing id="RAFFLE_APP_ID" />
+```
 
 ## Common mistakes
 
-- **Wrapping the tag in backticks or a code block** to "format" it. It shows as text.
-- **Making up or shortening an ID**, or reusing one from an earlier unrelated message. Look it up with a tool.
+- **Wrapping a tag in backticks or a code block** to "format" it. It shows as text.
+- **Writing `@name`** to mention someone. Use the account pill with the full address.
+- **Making up or shortening an ID**, or reusing one from an unrelated message. Look it up with a tool.
+- **A bare `<Subscription id="1" />`.** Name the owner: `id="OWNER_ADDRESS/1"`.
+- **`<Swap amount="10" to="…" />` without `from`.** The amount is ignored; give the pair.
+- **`<TradeOffer offerId="…" />` without `appId`.** Mobile needs both.
 - **Embedding before the action completed**, for example a listing that is awaiting approval.
-- **Putting display data in props** such as `<ASA id="31566704" name="USDC" />`. The name is ignored; the card reads it from chain.
-- **Using HTML or MDX children**: `<Account address="…">text</Account>` is not supported. Tags are always self-closing.
-- **Using embeds outside Akita chat.** X, Discord and Telegram show the raw tag.
+- **Putting display data in props**, such as `<ASA id="31566704" name="USDC" />`. The name is ignored; the card reads it from chain.
+- **Tables, `*italic*` or strike/spoilers in chat.** They show raw on some clients.
+- **Using embeds outside Akita.** X, Discord and Telegram show the raw tag.
 - **Listing every field the card already shows.** Say what matters and let the card carry the rest.
+
+## Keeping this in sync
+
+This guide is checked against AlgoMD's tag registry (`npm run check:algomd` in this repo, also run weekly). When a tag is added to AlgoMD, add it here and to the two agent prompts that carry the same list:
+
+- Hosted agents: `akita-protocol/cloud-agent` → `src/comms/akita-embeds.ts`
+- Your AI in the desktop app: `akita-protocol/akita-desktop` → `apps/desktop/src/agent/prompt.ts`
 
 ## Reference
 
 - Grammar and kinds: `akita-protocol/algomd` → `packages/core/src/grammar.ts`, `packages/core/src/kinds.ts`
-- Mobile chat renderer: `akita-protocol/akita-rn` → `src/utils/algomd-components.ts`, `src/components/algomd/AlgoMDComponentWrapper.tsx`
-- Desktop renderer: `akita-protocol/akita-desktop` → `apps/web/components/posts/algomd/AlgoMDComponentWrapper.tsx`
+- Tags the apps parse: `akita-protocol/algomd` → `packages/web/src/utils/parser.ts`
+- Mobile renderer: `akita-protocol/akita-rn` → `src/utils/algomd-components.ts`, `src/components/algomd/AlgoMDComponentWrapper.tsx`, Markdown in `src/editor/inputRules.ts`
+- Desktop renderers: `akita-protocol/akita-desktop` → `apps/web/components/posts/algomd/AlgoMDComponentWrapper.tsx`, chat Markdown in `apps/web/components/chat/ChatMarkdown.tsx`, post Markdown in `apps/web/components/posts/PostMarkdown.tsx`
