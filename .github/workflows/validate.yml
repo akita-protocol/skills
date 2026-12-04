@@ -1,12 +1,9 @@
 name: Validate skills
 
+# Manual only: Actions minutes are kept for npm publishing. Run the checks
+# locally before pushing, or start this from the Actions tab (Run workflow).
 on:
-  push:
-    branches: [main]
-  pull_request:
-  schedule:
-    # Weekly, so a tag added to AlgoMD shows up here even when this repo is quiet.
-    - cron: "0 14 * * 1"
+  workflow_dispatch:
 
 jobs:
   validate:
