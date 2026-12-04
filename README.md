@@ -78,8 +78,8 @@ The `description` field is what agents use to decide when the skill is relevant 
 New skills are welcome. To add one:
 
 1. Create `skills/<skill-name>/SKILL.md` with YAML frontmatter containing `name` (must match the directory name) and `description`.
-2. Run `npm run validate` to check formatting.
-3. Open a PR. CI will re-run validation.
+2. Run `npm run validate`, and `npm run check:sdk` if the skill has TypeScript (see Development). Nothing runs these for you on a PR.
+3. Open a PR.
 
 Conventions:
 
@@ -112,9 +112,13 @@ npm run validate
 # Validate one skill
 node scripts/validate.js akita-wallet-sdk
 
-# Check akita-chat-embeds against AlgoMD's tag registry (CI also runs this weekly)
+# Check akita-chat-embeds against AlgoMD's tag registry
 npm install --no-save @akita-protocol/algomd-core@alpha algosdk@3
 npm run check:algomd
+
+# Check every skill's imports, WalletSDK calls and argument names against the published SDK
+npm install --no-save @akita-protocol/sdk typescript@5
+npm run check:sdk
 ```
 
 The validator checks that each skill has a `SKILL.md`, valid frontmatter, a `name` that matches the directory, and a non-empty `description`.

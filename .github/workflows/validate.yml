@@ -22,3 +22,8 @@ jobs:
         run: |
           npm install --no-save --no-audit --no-fund @akita-protocol/algomd-core@alpha algosdk@3
           npm run check:algomd
+
+      - name: Check every skill's TypeScript against the published SDK
+        run: |
+          npm install --no-save --no-audit --no-fund @akita-protocol/sdk typescript@5
+          npm run check:sdk
