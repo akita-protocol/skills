@@ -5,7 +5,7 @@ on:
     branches: [main]
   pull_request:
   schedule:
-    # Weekly, so a tag added to AlgoMD shows up here even when this repo is quiet.
+    # Weekly, so a tag added to AlgoMD or a change to the SDK shows up here even when this repo is quiet.
     - cron: "0 14 * * 1"
 
 jobs:
@@ -25,3 +25,8 @@ jobs:
         run: |
           npm install --no-save --no-audit --no-fund @akita-protocol/algomd-core@alpha algosdk@3
           npm run check:algomd
+
+      - name: Check every skill's TypeScript against the published SDK
+        run: |
+          npm install --no-save --no-audit --no-fund @akita-protocol/sdk typescript@5
+          npm run check:sdk

@@ -10,6 +10,7 @@
   },
   "scripts": {
     "validate": "node scripts/validate.js",
-    "check:algomd": "node scripts/check-algomd.js"
+    "check:algomd": "node scripts/check-algomd.js",
+    "check:sdk": "node scripts/check-sdk.js"
   }
 }

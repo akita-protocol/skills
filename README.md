@@ -115,6 +115,10 @@ node scripts/validate.js akita-wallet-sdk
 # Check akita-chat-embeds against AlgoMD's tag registry (CI also runs this weekly)
 npm install --no-save @akita-protocol/algomd-core@alpha algosdk@3
 npm run check:algomd
+
+# Check every skill's imports, WalletSDK calls and argument names against the published SDK (CI also runs this weekly)
+npm install --no-save @akita-protocol/sdk typescript@5
+npm run check:sdk
 ```
 
 The validator checks that each skill has a `SKILL.md`, valid frontmatter, a `name` that matches the directory, and a non-empty `description`.
