@@ -1,6 +1,6 @@
 ---
 name: akita-chat-embeds
-description: Write Akita chat messages and Akita social posts in the formats the Akita apps render, so they use live AlgoMD cards and pills instead of plain IDs. Covers every AlgoMD tag the apps draw (accounts, @mentions as account pills, NFDs, token pills, transactions, marketplace listings, auctions, raffles, polls, staking and dual stake pools, HyperSwap trade offers, Haystack swap cards, subscription offerings, quoted posts, collections), the Markdown the apps render (including tables, image strips, code highlighting, spoilers, highlights and task lists), and where chat and posts differ. Use when an agent replies in Akita chat (hosted cloud agents, Your AI in the desktop app, or any harness posting to Akita) or writes the content of an Akita post or reply. Strong triggers include "AlgoMD", "embed", "chat card", "pill", "mention", "<Account", "<ASA", "<Swap", "<Subscription", "<NFTListing", "<Transaction", "<Poll", "<NFDProfile", "<TradeOffer", "<StakingPool", "<Post", "show the listing", "link the transaction", "tag them", "write a post".
+description: Write Akita chat messages and Akita social posts in the formats the Akita apps render, so they use live AlgoMD cards and pills instead of plain IDs. Covers every AlgoMD tag the apps draw (accounts, @mentions as account pills, NFDs, token pills, transactions, marketplace listings, auctions, raffles, polls, staking and dual stake pools, HyperSwap trade offers, Haystack swap cards, subscription offerings, quoted posts, collections, and an agent's in-chat plugin requests), the Markdown the apps render (including tables, image strips, code highlighting, spoilers, highlights and task lists), and where chat and posts differ. Use when an agent replies in Akita chat (hosted cloud agents, Your AI in the desktop app, or any harness posting to Akita) or writes the content of an Akita post or reply. Strong triggers include "AlgoMD", "embed", "chat card", "pill", "mention", "<Account", "<ASA", "<Swap", "<Subscription", "<NFTListing", "<Transaction", "<Poll", "<NFDProfile", "<TradeOffer", "<StakingPool", "<Post", "<PluginRequest", "missing plugin", "show the listing", "link the transaction", "tag them", "write a post".
 ---
 
 # Akita formats: AlgoMD cards, pills and Markdown
@@ -46,6 +46,7 @@ Embeds do **not** render on X, Discord, Telegram or the qt314 app. Write plain t
 | Subscription offering | `<Subscription id="OWNER_ADDRESS/SERVICE_ID" />` | The offering account's address, a slash, and its service ID |
 | Quoted Akita post | `<Post id="POST_KEY" />` | 64-character hex post key |
 | Collection | `<Collection id="COLLECTION_ID" />` | Akita collection ID, only one the person gave you |
+| Plugin request (agents, in chat) | `<PluginRequest plugin="SDK_KEY" account="SUB_ACCOUNT_NAME" methods="method,method" />` | The plugin's SDK key, such as `haystackRouterPlugin`. Optional `account` (a sub-account's name, or `main`) and `methods` (exact method names). See "Asking for a plugin" |
 
 Prefer `id` over `appId` for app IDs: every client reads `id`, while polls and listings read only `id`.
 
@@ -56,6 +57,20 @@ Cards for listings, auctions, raffles, polls, staking pools, dual stake pools, s
 - "How do I get AKTA?" → `<Swap to="AKTA_ASSET_ID" />`. Add `from` and `amount` to pre-fill a pair: `<Swap from="0" to="31566704" amount="25" />` opens the swap sheet with 25 ALGO → USDC. `amount` is read only with `from`. Haystack swaps run on MainNet only; on TestNet the card says so.
 - "How do I subscribe to them?" → `<Subscription id="OWNER_ADDRESS/1" />`. Services are numbered per account, so the tag must name the owner: a bare `id="1"` renders "doesn't name the account that offers the service". `<Subscription id="1" owner="OWNER_ADDRESS" />` also works; the slash form is what the apps write.
 - "Where can I vote / stake / bid?" → the poll, pool or auction card.
+
+### Asking for a plugin
+
+When what someone asked needs a wallet plugin the agent doesn't hold, the agent asks the wallet's owner for it in chat instead of stopping at "the plugin is missing". It writes one `<PluginRequest />` card on its own line with a sentence on what it needs the plugin for, then stops and waits.
+
+- **The grant is always for the agent that wrote the card.** The tag has no caller prop. The apps draw a working card only inside an agent's own message, and in a group only when the message tags or answers the person reading it.
+- **Pick the account carefully.** Ask on your own sub-account (the one the owner made for you) when you have one. Ask on `main` only when you already hold a plugin on the main account. Never name another agent's account or one you guessed. Leave `account` out only when you have neither: the card then shows the owner which account it would act on (your own account if there is one, else main).
+- **Ask only for the methods the task needs**, or leave `methods` out and let the owner choose. The owner can turn methods on or off, add a cooldown and an end date before approving.
+- **Then wait.** Once the plugin is installed, the owner's app sends the agent a message in the same chat naming the plugin, account, methods, cooldown, expiry and fee cover it was granted. Refresh your wallet capabilities and pick up the task from there, within exactly what was granted.
+
+```
+I need Haystack to swap for you. Can you install it on my account?
+<PluginRequest plugin="haystackRouterPlugin" account="agent:qt314" methods="swap" />
+```
 
 ## Markdown everywhere
 
@@ -158,6 +173,7 @@ Raffle is live 🎟️ Thanks to <Account address="ADDRESS_A" compact /> and <Ac
 - **A bare `<Subscription id="1" />`.** Name the owner: `id="OWNER_ADDRESS/1"`.
 - **`<Swap amount="10" to="…" />` without `from`.** The amount is ignored; give the pair.
 - **`<TradeOffer offerId="…" />` without `appId`.** Mobile needs both.
+- **A PluginRequest on someone else's account,** or on `main` when you hold nothing there yet. Ask on your own sub-account.
 - **Embedding before the action completed**, for example a listing that is awaiting approval.
 - **Putting display data in props**, such as `<ASA id="31566704" name="USDC" />`. The name is ignored; the card reads it from chain.
 - **Images on separate lines when you meant a gallery.** Put them on one line to get a strip.
