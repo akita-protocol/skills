@@ -46,7 +46,7 @@ Embeds do **not** render on X, Discord, Telegram or the qt314 app. Write plain t
 | Subscription offering | `<Subscription id="OWNER_ADDRESS/SERVICE_ID" />` | The offering account's address, a slash, and its service ID |
 | Quoted Akita post | `<Post id="POST_KEY" />` | 64-character hex post key |
 | Collection | `<Collection id="COLLECTION_ID" />` | Akita collection ID, only one the person gave you |
-| Plugin request (agents, in chat) | `<PluginRequest plugin="SDK_KEY" account="SUB_ACCOUNT_NAME" methods="method,method" />` | The plugin's SDK key, such as `haystackRouterPlugin`. Optional `account` (a sub-account's name, or `main`) and `methods` (exact method names). See "Asking for a plugin" |
+| Plugin request (agents, in chat) | `<PluginRequest plugin="SDK_KEY" account="SUB_ACCOUNT_NAME" methods="method,method" />` | The plugin's SDK key, such as `haystackRouterPlugin`. Optional `account` (a sub-account's name, or `main`), `methods` (exact method names) and `size="small"` for the condensed one-row card. See "Asking for a plugin" |
 
 Prefer `id` over `appId` for app IDs: every client reads `id`, while polls and listings read only `id`.
 
